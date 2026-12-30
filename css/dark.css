@@ -1,0 +1,63 @@
+/* Тёмная тема под ночную сцену: глубокий синий, белый и электрик-голубой.
+   Подключается после blue.css и перекрашивает его. */
+:root {
+  --ink: #060a18; --ink-2: #0c1226; --ivory: #eef3ff; --muted: #adbbda; --line: rgba(190, 214, 255, .17);
+  --gold: #3aa8ff; --gold-2: #74c8ff; --gold-3: #3aa8ff;
+  --navy: #14529f; --blue: #74c8ff;
+  --blue-grad: linear-gradient(115deg, #0b1b44 10%, #1668c8);
+  --gold-grad: linear-gradient(105deg, #74c8ff, #1668c8);
+  --script: var(--serif);
+  --glass: rgba(8, 13, 32, .72);
+  color-scheme: dark;
+}
+::selection { background: #3aa8ff; color: #04101f; }
+
+/* заголовки */
+h1 em, h2 em, h1 .gold, h2 .gold { font-weight: 900; text-transform: uppercase; }
+.cover-script { font: 800 clamp(1.5rem, 3vw, 2.8rem)/1.1 var(--serif); letter-spacing: .42em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 8px; }
+.hero.cover h1 .gold, .hero.cover h1 .gold .c { color: var(--ivory); }
+.hero.cover h1 { text-shadow: 0 0 36px rgba(58, 168, 255, .55), 0 4px 24px rgba(2, 4, 12, .8); }
+.page-hero h1, .about-top h1, .section-head h2, .case-title h1 { text-shadow: 0 0 30px rgba(2, 4, 12, .9); }
+.eyebrow, .light .eyebrow { color: var(--gold-2); text-shadow: 0 0 8px #040713, 0 0 16px #040713; }
+.year { color: var(--ivory); }
+
+/* шапка и меню */
+.header::before { background: rgba(6, 10, 24, .8); }
+.menu-open .header { --ivory: #eef3ff; --muted: #adbbda; }
+
+/* подложки, чтобы текст читался поверх сцены */
+.hero.cover .status, .hero.cover .btn:not(.btn-gold), .filters button:not([aria-pressed="true"]), .chips span, .tile-caption, .story, .meta { background-color: var(--glass); }
+.tile-caption, .story { padding: 14px 18px; border-radius: 14px; }
+.hero.cover p.tagline, .cover-name, .about-top p, .lead, .footer-links, .footer-bottom { background: var(--glass); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); color: var(--ivory); }
+.cover-name { width: fit-content; }
+.cover-name small { color: var(--muted); }
+
+/* кнопки и фото */
+.btn { border-color: rgba(116, 200, 255, .6); }
+.btn:hover { border-color: var(--gold); }
+.btn-gold { box-shadow: 0 0 28px -6px rgba(58, 168, 255, .9); }
+.arrow { background: var(--navy); }
+.cover::before { display: none; }
+.portrait::before, .portrait.is-wide::before { background: #0a1128; border: 1px solid rgba(116, 200, 255, .65); border-radius: 14px; box-shadow: 0 0 70px -10px rgba(58, 168, 255, .65), 0 30px 60px -20px #000; }
+.portrait-frame, .portrait.is-wide .portrait-frame { border-radius: 6px; }
+.portrait-img { filter: saturate(.92) contrast(1.06) brightness(.94); }
+.badge { background: #0a1128; border: 1px solid rgba(116, 200, 255, .65); }
+.badge text { fill: var(--ivory); }
+
+/* блоки */
+.marquee { background: linear-gradient(90deg, #071334, #1668c8 50%, #071334); color: var(--ivory); }
+.light { background: linear-gradient(160deg, rgba(8, 13, 32, .9), rgba(14, 44, 102, .88)); color: var(--ivory); border-block: 1px solid rgba(116, 200, 255, .35); }
+.service small { color: var(--gold-2); }
+.service { border-color: rgba(238, 243, 255, .18) !important; }
+.service::before { background: var(--navy); }
+.service:hover, .service:hover small { color: #fff; }
+.step, .social { background: var(--glass); border: 1px solid var(--line); }
+.social.is-empty { opacity: .9; }
+.social:hover { border-color: var(--gold); }
+.cta { background: linear-gradient(120deg, rgba(8, 13, 32, .94), rgba(22, 104, 200, .9)); border: 1px solid rgba(116, 200, 255, .45); }
+.cta .btn-gold { background: var(--ivory); color: #0b1b44; box-shadow: none; }
+.stack-card, .case-hero, .next { --muted: #c9d6f2; }
+.mail .status { background: var(--glass); }
+
+:focus-visible { outline-color: #8fd2ff; }
+.cursor { border-color: var(--gold-2); }

@@ -1,0 +1,89 @@
+/* Аниме-ночь. Рисунки и расстановка в js/sky.js */
+body { background: transparent; }
+.sky {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -2; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #040713 0%, #0a1230 38%, #142a5e 68%, #2a558f 86%, #0a1230 100%);
+}
+.sky-layer { position: absolute; inset: 0; translate: calc(var(--mx, 0) * var(--depth)) calc(var(--my, 0) * var(--depth) * .6 + var(--sy, 0px) * var(--scroll)); transition: translate .6s ease-out; }
+.sky svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sky i, .sky b { display: block; }
+
+/* звёзды, млечный путь, падающие звёзды */
+.galaxy { position: absolute; left: -20%; top: 6%; width: 140%; height: 34%; rotate: -18deg; background: radial-gradient(closest-side, rgba(150, 180, 255, .2), rgba(90, 120, 220, .07) 55%, transparent); }
+.star { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #eaf2ff; animation: glimmer 4s ease-in-out infinite; }
+@keyframes glimmer { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.comet { position: absolute; width: 190px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(120, 200, 255, 0)); rotate: -28deg; opacity: 0; animation: comet 9s ease-in infinite; }
+@keyframes comet { 0% { transform: translateX(0); opacity: 0; } 3% { opacity: 1; } 15%, 100% { transform: translateX(-560px); opacity: 0; } }
+
+/* северное сияние */
+.north { position: absolute; width: 90%; height: 46%; -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent); mask-image: radial-gradient(closest-side, #000 25%, transparent); }
+.north b {
+  width: 100%; height: 100%; animation: sway 20s ease-in-out infinite;
+  background:
+    repeating-linear-gradient(90deg, rgba(4, 7, 19, 0) 0 22px, rgba(4, 7, 19, .5) 48px, rgba(4, 7, 19, 0) 74px),
+    linear-gradient(180deg, transparent 10%, var(--a) 52%, var(--z) 74%, transparent 90%);
+}
+.north.n0 { left: -12%; --a: rgba(56, 224, 208, .34); --z: rgba(60, 140, 255, .2); rotate: -8deg; }
+.north.n1 { left: 30%; --a: rgba(70, 150, 255, .3); --z: rgba(56, 224, 208, .14); rotate: 7deg; }
+.north.n2 { left: 8%; --a: rgba(120, 235, 210, .18); --z: rgba(80, 120, 255, .14); }
+@keyframes sway { 0%, 100% { transform: translateX(-7%) skewX(-16deg) scaleY(.85); opacity: .65; } 50% { transform: translateX(7%) skewX(16deg) scaleY(1.15); opacity: 1; } }
+
+/* самолёт с мигающим огнём */
+.plane { position: absolute; top: 19%; left: 0; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: -14px 0 0 -1px rgba(255, 255, 255, .5), 0 0 8px 3px rgba(127, 227, 255, .8); animation: fly 40s linear infinite; }
+@keyframes fly { from { transform: translate(-3vw, 0); } to { transform: translate(103vw, -60px); } }
+
+/* шахматные фигуры */
+.piece { position: absolute; width: var(--w); animation: float 10s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(-10px) rotate(-4deg); } 50% { transform: translateY(16px) rotate(4deg); } }
+.orbit { animation: orbit 2.4s linear infinite; }
+@keyframes orbit { to { stroke-dashoffset: -38; } }
+
+/* город */
+.city { position: absolute; left: 0; bottom: -26px; width: 100%; height: clamp(190px, 34vh, 350px); }
+.sky .city > svg { height: 100%; overflow: hidden; }
+.beacon { animation: glimmer 2.2s steps(2) infinite; }
+.tw { animation: glimmer 5s steps(3) infinite; }
+
+/* луна и атлет */
+.hero-scene { position: absolute; right: 3%; bottom: 0; width: min(clamp(260px, 25vw, 400px), 41vh); aspect-ratio: 300 / 380; }
+body[data-page="home"] .hero-scene { right: auto; left: 39%; }
+body[data-page="about"] .hero-scene { right: auto; left: 4%; }
+body:not([data-page="home"]) .piece { opacity: .42; }
+.moon { position: absolute; left: -12%; top: -6%; width: 124%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 50px 6px rgba(130, 175, 255, .4), 0 0 150px 50px rgba(50, 120, 240, .3); animation: breathe 7s ease-in-out infinite; }
+.moon b {
+  width: 100%; height: 100%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 34%, rgba(80, 120, 190, .32) 0 8%, transparent 9.5%),
+    radial-gradient(circle at 28% 62%, rgba(80, 120, 190, .28) 0 11%, transparent 12.5%),
+    radial-gradient(circle at 74% 70%, rgba(80, 120, 190, .24) 0 5%, transparent 6.5%),
+    radial-gradient(circle at 24% 30%, rgba(80, 120, 190, .2) 0 4%, transparent 5.5%),
+    radial-gradient(circle at 38% 32%, #e3edff 0, #b9d0f8 34%, #82a7e6 66%, #4f78c4 100%);
+}
+@keyframes breathe { 50% { transform: scale(1.025); } }
+.athlete { position: absolute; inset: 0; }
+
+/* полосы облаков */
+.wisp { position: absolute; left: 0; width: var(--w); height: calc(var(--w) * .1); transform: translateX(var(--x)); animation: drift 90s linear infinite; background: radial-gradient(closest-side, rgba(36, 62, 120, .75), rgba(36, 62, 120, 0)); }
+.wisp.near { left: -40%; width: 120%; height: 7%; animation: cross 34s ease-in-out infinite alternate; transform: none; background: radial-gradient(closest-side, rgba(20, 40, 90, .7), rgba(20, 40, 90, 0)); }
+@keyframes drift { from { transform: translateX(calc(-1 * var(--w))); } to { transform: translateX(100vw); } }
+@keyframes cross { from { transform: translateX(0); } to { transform: translateX(55%); } }
+
+/* огоньки, свет за курсором, затемнение */
+.mote { position: absolute; bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #d8f1ff; box-shadow: 0 0 8px 2px rgba(80, 180, 255, .8); animation: rise 16s linear infinite; }
+@keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(var(--dx), -46vh); opacity: .8; } 100% { transform: translate(calc(var(--dx) * -.3), -92vh) scale(.3); opacity: 0; } }
+.spot { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(90, 170, 255, .2), transparent); transition: translate .25s ease-out, opacity .6s; }
+.vignette { position: absolute; inset: 0; background: radial-gradient(125% 100% at 50% 45%, transparent 58%, rgba(2, 4, 12, .62) 100%); }
+
+/* круг от нажатия */
+.ripple { position: fixed; z-index: 95; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 2px solid #8fd2ff; box-shadow: 0 0 18px rgba(80, 180, 255, .8), inset 0 0 18px rgba(80, 180, 255, .5); pointer-events: none; }
+
+@media (max-width: 700px) {
+  .hero-scene, body[data-page="home"] .hero-scene, body[data-page="about"] .hero-scene { left: auto; right: -3%; width: 180px; }
+  .moon { opacity: .45; }
+}
+
+/* если в системе отключены анимации: картина стоит на месте */
+@media (prefers-reduced-motion: reduce) {
+  .sky * { animation: none !important; }
+  .comet, .plane, .mote, .spot { display: none !important; }
+}

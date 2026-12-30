@@ -1,0 +1,155 @@
+/* Сине-белая журнальная тема. Чтобы вернуть прежний тёмный стиль,
+   уберите строку с blue.css из html-файлов. */
+:root {
+  --ink: #eef0f3; --ink-2: #fff; --ivory: #141d4f; --muted: #556089; --line: rgba(20, 29, 79, .16);
+  --gold: #2b55b0; --gold-2: #17236b; --gold-3: #2b55b0;
+  --navy: #141d5c; --blue: #2f66b8;
+  --blue-grad: linear-gradient(115deg, #141d5c 15%, #2f66b8);
+  --gold-grad: linear-gradient(105deg, #17236b, #3f7fd0);
+  --serif: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --script: "Marck Script", cursive;
+  --sans: "Montserrat", system-ui, sans-serif;
+  color-scheme: light;
+}
+html { background: var(--ink) !important; }
+body::after, .aurora { display: none; }
+h1, h2, h3, .marquee span, .nav a, .service small, .step small, .social b, .meta span, .lead { font-family: var(--serif); }
+h1, h2, h3 { font-weight: 900; text-transform: uppercase; letter-spacing: 0; line-height: .95; }
+h1 em, h2 em, h1 .gold, h2 .gold { font-family: var(--script); font-weight: 400; font-style: normal; text-transform: none; }
+.marquee span, .social b, .meta span { font-style: normal; font-weight: 800; text-transform: uppercase; }
+.nav a { font-family: var(--sans); }
+.logo b, .portrait-empty .mono, .badge span { font-family: var(--script); font-style: normal; }
+.header::before { background: rgba(238, 240, 243, .88); }
+
+.btn { border-color: var(--navy); }
+.btn::before { background: var(--navy); }
+.btn:hover { color: #fff; border-color: var(--navy); }
+.btn-gold, .filters button[aria-pressed="true"] { background: var(--blue-grad); color: #fff; border-color: transparent; }
+.arrow { background: var(--navy); color: #fff; }
+[data-card]:hover .arrow, .social:hover .arrow { background: var(--blue); }
+
+/* первый экран */
+.hero.cover { grid-template-columns: 1.3fr .7fr; }
+.cover::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--blue-grad); clip-path: polygon(48% 0, 100% 0, 100% 72%, 76% 100%); }
+.cover-script { display: block; font: 400 clamp(2.6rem, 6vw, 5.5rem)/1 var(--script); color: var(--navy); }
+.hero.cover h1 { font-size: clamp(4rem, 12.5vw, 12rem); line-height: .85; margin: 0 0 28px; }
+.hero.cover h1 > span { display: block; font: inherit; font-size: 1em; }
+.hero.cover h1 .gold { font-family: var(--serif); font-weight: 900; text-transform: uppercase; }
+.cover-name { font-weight: 800; text-transform: uppercase; color: var(--navy); }
+.cover-name small { display: block; font-weight: 400; text-transform: none; color: var(--muted); font-size: 14px; }
+.hero.cover p.tagline { margin-top: 22px; font-size: 14px; }
+.year { position: absolute; top: 108px; right: var(--pad); color: #fff; font-weight: 800; font-size: 22px; }
+
+/* фото */
+.portrait::before, .portrait.is-wide::before { border: 0; background: #fff; inset: -10px; border-radius: 4px; z-index: -1; box-shadow: 0 30px 60px -20px rgba(10, 18, 70, .5); }
+.portrait-frame, .portrait.is-wide .portrait-frame { border-radius: 0; background: var(--blue-grad); box-shadow: none; }
+.portrait-empty { color: #fff; }
+.portrait-empty small { color: #dbe4ff; }
+.badge { background: #fff; }
+.badge text { fill: var(--navy); }
+
+.marquee { background: var(--blue-grad); color: #fff; border: 0; }
+.marquee span::after { color: #fff; }
+
+/* белый текст поверх тёмных обложек */
+.stack-card, .case-hero, .next { color: #fff; --muted: #dbe4ff; }
+.next .eyebrow, .case-hero .tags { color: #fff; }
+.stack-card::after { background: var(--ink); }
+body[data-page="case"] .header:not(.scrolled):not(:has(~ main .page-hero)) { color: #fff; --muted: #dbe4ff; --ivory: #fff; }
+.menu-open .header { --ivory: #141d4f; --muted: #556089; }
+
+/* услуги: синий разворот */
+.light { background: var(--blue-grad); color: #fff; }
+.light .eyebrow, .service small { color: #cfe0ff; }
+.service { border-color: rgba(255, 255, 255, .25) !important; }
+.service::before { background: #fff; }
+.service:hover { color: var(--navy); }
+.service:hover small { color: var(--blue); }
+
+.step, .social { background: #fff; border-radius: 18px; }
+.step small { font-weight: 900; font-style: normal; }
+.cta { background: var(--blue-grad); border: 0; color: #fff; }
+.cta .eyebrow, .cta h2 .gold, .cta h2 .gold .c { color: #fff; background: none; }
+.cta .btn-gold { background: #fff; color: var(--navy); }
+
+.loader b { font-family: var(--serif); font-style: normal; font-weight: 900; }
+.cursor.has-label { color: #fff; }
+.cursor { border-color: var(--blue); }
+@media (max-width: 900px) {
+  .hero.cover { grid-template-columns: 1fr; }
+  .cover::before { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 48%); }
+  .year { top: 86px; }
+  .nav { background: var(--ink); }
+  .hero.cover { padding-top: 130px; }
+  .cover::before { clip-path: polygon(0 0, 100% 0, 100% 290px, 0 400px); }
+  .hero.cover h1 { font-size: 20vw !important; }
+}
+@media (min-width: 901px) { .hero.cover { grid-template-columns: 1.15fr .85fr !important; } .hero.cover h1 { font-size: min(10.5vw, 12rem) !important; white-space: nowrap; } }
+/* на главной шапка всегда светлая, чтобы меню читалось поверх синего */
+body[data-page="home"] .header::before { opacity: 1; }
+body.menu-open .header::before { opacity: 0; }
+
+/* ============ Удобство на разных устройствах ============ */
+.w { white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero.cover .portrait { width: min(100%, 520px) !important; }
+  .page-hero h1 { font-size: clamp(2.6rem, 14vw, 7rem); }
+  .about-top h1 { font-size: clamp(2.6rem, 12vw, 5rem); }
+  .nav { overflow-y: auto; }
+}
+@media (max-width: 380px) {
+  :root { --pad: 16px; }
+  .btn { padding: 14px 20px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .logo span { font-size: 13px; }
+}
+/* телефон, повёрнутый боком */
+@media (orientation: landscape) and (max-height: 500px) {
+  .header { padding-block: 8px; }
+  .hero.cover { grid-template-columns: 1.1fr .9fr !important; min-height: 0; padding-top: 80px; padding-bottom: 50px; gap: 40px; }
+  .hero.cover .portrait { order: 0; width: 100% !important; align-self: center; }
+  .hero.cover h1 { font-size: 9vw !important; }
+  .cover::before { clip-path: polygon(62% 0, 100% 0, 100% 80%, 80% 100%); }
+  .year { top: 72px; }
+  .nav { justify-content: flex-start; padding: 70px 0 20px; gap: 14px; }
+  .nav a { font-size: 1.8rem; }
+  .case-hero { min-height: 100svh; }
+  .case-title h1 { font-size: 18vh; }
+  .stack { gap: 24px; }
+  .stack-card { position: relative; top: 0; height: 85vh; min-height: 280px; scale: 1; }
+  .stack-card::after { display: none; }
+}
+/* пальцем: крупные области нажатия, ничего не прячется за наведением */
+@media (pointer: coarse) {
+  .filters button { min-height: 44px; }
+  .footer-links a, .footer-bottom a { display: inline-block; padding: 10px 6px; }
+  [data-card]:hover .media > * { scale: 1; }
+}
+/* очень большие экраны */
+@media (min-width: 1800px) {
+  body { font-size: 18px; }
+  .hero, .section, .page-hero, .about-top, .grid, .filters, .socials, .mail { padding-inline: calc((100% - 1640px) / 2 + 40px); }
+}
+/* ============ Без градиентного текста, фокус и нажатие ============ */
+h1 .gold, h2 .gold, h1 .gold .c, h2 .gold .c { background: none; color: var(--blue); -webkit-text-fill-color: currentColor; }
+.hero.cover h1 .gold, .hero.cover h1 .gold .c { color: var(--navy); }
+.cta h2 .gold, .cta h2 .gold .c { color: #fff; }
+:focus-visible { outline: 3px solid #3f7fd0; outline-offset: 3px; }
+.btn, .filters button { min-height: 44px; }
+.btn:active { scale: .97; }
+
+/* области нажатия не меньше 44 px */
+.logo { min-height: 44px; }
+.footer-bottom a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+/* значки соцсетей */
+.ico { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.footer-links a, .footer-links span { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.social-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.social-ico { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 18px; color: #fff; background: var(--navy); }
+.social-ico .ico { width: 32px; height: 32px; }
+.social-ico[data-net="telegram"] { background: #229ed9; }
+.social-ico[data-net="instagram"] { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+.social-ico[data-net="whatsapp"] { background: #1faf55; }
+.social-ico[data-net="behance"] { background: #1769ff; }
+.social-ico[data-net="github"] { background: #181717; }
